@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>VideOS — социальная сеть</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <!-- Шапка -->
+  <header>
+    <div class="logo">VideOS</div>
+    <div class="user-controls">
+      <button id="login-btn">Войти</button>
+      <button id="signup-btn">Регистрация</button>
+      <button id="logout-btn" style="display:none;">Выйти</button>
+    </div>
+  </header>
+
+  <!-- Авторизация -->
+  <section id="auth-section" class="popup hidden">
+    <div class="popup-content">
+      <h2 id="auth-title">Авторизация</h2>
+      <form id="auth-form">
+        <input type="email" id="auth-email" placeholder="Email" required>
+        <input type="password" id="auth-password" placeholder="Пароль" required>
+        <button type="submit">Подтвердить</button>
+      </form>
+      <button id="close-auth">Закрыть</button>
+    </div>
+  </section>
+
+  <!-- Основная часть -->
+  <main>
+    <!-- Сайдбар -->
+    <aside>
+      <ul>
+        <li>Главная</li>
+        <li>Тренды</li>
+        <li>Мой профиль</li>
+      </ul>
+    </aside>
+
+    <!-- Контент -->
+    <section id="content">
+      <!-- Форма поста -->
+      <div id="post-section" style="display:none;">
+        <h2>Загрузить видео</h2>
+        <form id="post-form">
+          <textarea id="post-content" placeholder="Описание..." required></textarea>
+          <input type="file" id="post-video" accept="video/*" required>
+          <button type="submit">Опубликовать</button>
+        </form>
+      </div>
+
+      <!-- Лента -->
+      <div id="feed"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
